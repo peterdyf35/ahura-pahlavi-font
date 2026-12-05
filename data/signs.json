@@ -129,7 +129,7 @@
     "tooth",
     "tooth"
    ],
-   "note": "multi-sign sequence; 'belly' needs its own glyph (TBD)"
+   "note": "multi-sign sequence; 'belly' has its own codepoint U+10BB3 (provisional)"
   },
   {
    "sign": "taw",
@@ -190,6 +190,13 @@
   }
  ],
  "marks": [
+  {
+   "glyph": "i",
+   "codepoints": [
+    "U+10BB1"
+   ],
+   "note": "the word ī — two dots stacked (provisional codepoint); NOT the divider"
+  },
   {
    "glyph": "divider",
    "codepoints": [

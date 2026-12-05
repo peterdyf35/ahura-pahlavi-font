@@ -47,7 +47,9 @@ provisional assignments inside the same block (documented, changeable):
 | sign | codepoint | status |
 |------|-----------|--------|
 | tooth | U+10BB0 | Pandey |
+| ī (two-dot word) | U+10BB1 | provisional (hand-drawn, NOT the divider) |
 | aleph-heth | U+10BB2 | provisional |
+| belly (first of š) | U+10BB3 | provisional |
 | pe | U+10BB4 | provisional |
 | samekh | U+10BB5 | provisional |
 | beth | U+10BB6 | Pandey |
@@ -73,13 +75,36 @@ maps spelling→codepoints).
 
 ## 3. Shaping rules (our GSUB, written in .fea, compiled with feaLib)
 
-- `isol` / `init` / `medi` / `fina`: positional substitution per sign
-  (HarfBuzz applies them for RTL text automatically).
-- `liga`: ligatures for the most frequent joins (see §4).
-- `rlig`: required ligatures (lam-alef style sequences in our inventory).
+Positional forms are done with explicit `calt` chaining rules (three
+lookups: MEDIAL → INITIAL → FINAL), NOT with the standard
+`isol`/`init`/`medi`/`fina` features. Reason (verified by experiment,
+HarfBuzz 15.0.0, 5 Dec 2026): the standard features are applied by
+HarfBuzz's Arabic shaper, which needs Unicode Joining_Type — PUA
+codepoints have none, so the features would never fire. And chaining rules
+are evaluated by HarfBuzz in **VISUAL order** for RTL text whose script is
+not `arab` (proved: a ligature rule `sub a b by X` fires in LTR but NOT in
+RTL under script DFLT/latn; under script=arab it fires in logical order).
+Our PUA codepoints have no Unicode script, so browsers assign no `arab`
+script — the calt rules are therefore written for visual order: in the
+visual buffer [R, G, L] (R = logical-next, L = logical-prev), G connects
+to R iff G is dual-joining and R joins backward, and G connects to L iff L
+is dual-joining and G joins backward. The context classes @B (joins
+backward) and @F (joins forward) are form-aware, so a neighbour already
+substituted by an earlier lookup still matches.
+
+- `liga`: ligatures for the most frequent joins (see §4) — not yet built.
+- `rlig`: required ligatures — not yet built.
 - ZWNJ (U+200C): mapped to an EMPTY glyph (advance 0, no outline) — the
   phantom-stroke bug of Ham-dibirih must not exist in our font. ZWNJ breaks
   joins exactly like the Pārsīg reference data does.
+
+**Caveat (honest):** engines that evaluate chaining in LOGICAL order
+(DirectWrite on Windows, CoreText on Mac) will mirror init/fina. There is
+no order-independent way to express init vs fina with chaining rules; the
+arabic-shaper path needs Unicode joining properties, which PUA codepoints
+do not have. If this ever matters, the fallback is a separate codepoint
+per positional form (pre-shaped, like Arabic Presentation Forms) — which
+works identically in every engine but makes text form-dependent.
 
 ## 4. Ligature priority — measured from our data (36,835 Pārsīg words)
 
@@ -105,11 +130,16 @@ re-checked after the first render test.
 
 ## 5. Glyph shapes — two sources, in order
 
-- **v1 (now): outlines cleaned and normalised from the existing fonts**
-  (Mehraban + Ham-dibirih), with full provenance recorded per glyph
-  (source font + source glyph name). This gets a working, testable font fast.
-  The font FILE, cmap, GSUB and metrics are new; only the raw outlines are
-  sourced.
+- **v1 (now): outlines cleaned and normalised from Mehraban** (56 glyphs:
+  14 signs × forms + belly + lig.x1/x2), with full provenance recorded per
+  glyph in `data/provenance.json` (source font + source glyph name). The
+  font FILE, cmap, GSUB and metrics are new; only the raw outlines are
+  sourced. **License note:** Mehraban's license is disputed (repo LICENSE
+  says GPL-3.0, the font name table says CC BY-ND 4.0) — the Mehraban font
+  FILE is never committed to this repo; the build reads a local copy
+  (`MEHRABAN_PATH`). Ham-dibirih was not used (license unknown). The
+  built TTF contains Mehraban-derived outlines, so the license question
+  still applies to it until v2 replaces the outlines.
 - **v2 (later): shapes retraced from the Madan 1911 print** — the real
   historical letterforms. Blocked on the same thing as OCR: the print word
   crops exist (104,935 in the labeling pack) but are unlabeled; tracing needs
@@ -119,19 +149,27 @@ A genuinely hand-drawn-from-nothing glyph set (type-design work) is weeks of
 work and is NOT the plan; the plan is data-driven shapes, first from the
 fonts, then from the print.
 
-## 6. First hand-drawn glyph (done in the skeleton)
+## 6. Hand-drawn glyphs (done)
 
-The three-dot triangle divider: three circles (two above, one below),
-drawn from scratch with fontTools pens — no source outline. Proof that the
-drawing path works.
+- The three-dot triangle divider: three circles (two above, one below),
+  drawn from scratch with fontTools pens — no source outline. Proof that the
+  drawing path works.
+- The word ī: two dots stacked vertically (the mark the Pārsīg Text writes
+  as ':' in Ham-dibirih) — drawn from scratch, NOT the divider.
+- The dotted tcheh: Mehraban sadhe outline + a dot circle below the bowl
+  (dot centre computed from the sadhe bounds) — the print has the dot,
+  Mehraban's tcheh U+0686 does not.
 
 ## 7. Milestones
 
 1. ✅ Inventory + frequencies + design (this file) + skeleton font that loads
-2. Glyph set v1: all signs × forms, outlines sourced + normalised, metrics set
-3. GSUB: positional features + top-10 ligatures (feaLib)
-4. Marks: divider (done), dotted tcheh, section/topic-end marks
-5. Test: render Mēnōg ī Xrad line 0 with our font, compare vs reference
+2. ✅ Glyph set v1: all signs × forms, outlines sourced + normalised, metrics set
+   (56 Mehraban glyphs, 64 glyphs total in the font)
+3. ✅ GSUB: positional features via calt (feaLib) — ligatures still open
+4. ✅ Marks: divider (done), dotted tcheh (done), ī (done), section/topic-end
+   marks (placeholders with codepoints, shapes TBD)
+5. ✅ Test: render Mēnōg ī Xrad line 0 with our font, compare vs reference
+   (`tools/line0-ourfont.png` — words join correctly; HarfBuzz test 8/8)
 6. v2: print-traced outlines (needs labeling decision)
 
 ## 8. Time estimate
@@ -146,4 +184,8 @@ decision.
 - `FONT-DESIGN.md` — this file
 - `frequencies.json` — unigram/bigram counts from 36,835 Pārsīg words
 - `build_font.py` — builds `AhuraPahlavi-Regular.ttf` from scratch (FontBuilder)
+- `import_glyphs.py` — imports Mehraban outlines + joining table (SIGNS/JOINING)
+- `data/signs.json` — sign inventory + codepoints (regenerate: `data/build_signs.py`)
+- `data/provenance.json` — per-glyph outline source (regenerated by the build)
+- `tools/render_line0.py` — line-0 comparison card (reference vs our font)
 - `AhuraPahlavi-Regular.ttf` — the font (regenerated, never hand-edited)

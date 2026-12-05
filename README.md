@@ -10,15 +10,21 @@ and the glyphs belong to this project.
 
 ## وضعیت — Status
 
-**v0.1 (skeleton, 5 Dec 2026):** فونت واقعی با جدول‌های کامل، ۲۲ گلیف، و
-HarfBuzz تأیید کرده کدپوینت‌ها درست شکل می‌گیرند. اولین گلیف دست‌ساز —
-جداکنندهٔ سه‌نقطهٔ مثلثی — کشیده شده. بقیهٔ نشانه‌ها فعلاً جای خالی (placeholder)
-دارند؛ خطوط‌شان در قدم بعدی می‌آید.
+**v0.2 (۵ دسامبر ۲۰۲۶):** همهٔ نشانه‌ها × فرم‌های موضعی وارد شد (۵۶ گلیف
+از Mehraban با provenance)؛ قانون‌های شکل‌دهی موضعی (calt) با feaLib؛
+tcheh نقطه‌دار، ī دو نقطه‌ای، belly با کدپوینت خودش. تست HarfBuzz روی ۸
+واژه — همهٔ فرم‌ها درست‌اند. رندر خط صفر مینوی خرد با فونت خودمان:
+`tools/line0-ourfont.png`.
 
-**v0.1:** a real font with complete tables, 22 glyphs; HarfBuzz verified the
-codepoints shape correctly. First hand-drawn glyph — the three-dot triangle
-divider — is done. The other signs are placeholders for now; their outlines
-come in the next step.
+**v0.2 (5 Dec 2026):** all signs × positional forms imported (56 Mehraban
+glyphs, with provenance); contextual shaping (calt) via feaLib; dotted
+tcheh, two-dot ī, belly with its own codepoint. HarfBuzz test on 8 words —
+all forms correct. Line-0 render: `tools/line0-ourfont.png`.
+
+**یافتهٔ مهم:** برای متن راست‌به‌چپ با اسکریپت غیرعربی، HarfBuzz قانون‌های
+GSUB را به ترتیب بصری ارزیابی می‌کند — قانون‌های ما برای همین ترتیب نوشته
+شده‌اند (جزئیات در `FONT-DESIGN.md` §۳). موتورهای DirectWrite/CoreText
+ممکن است init/fina را برعکس بگیرند — محدودیت ثبت‌شده است.
 
 ## چرا از صفر؟ — Why from scratch?
 

@@ -1,0 +1,338 @@
+[
+ {
+  "glyph": "aleph",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0627",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "aleph.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE8E",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "aleph.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0627.medi",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "aleph.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0627.init",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "beth",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0628",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "beth.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE90",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "beth.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE92",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "beth.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE91",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "tooth",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0639",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "tooth.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFECA",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "tooth.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFECC",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "tooth.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFECB",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "waw",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0631",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "waw.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEAE",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "zayin",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0636",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "zayin.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEBE",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "zayin.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEC0",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "zayin.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEBF",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "kaph",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u06A9",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "kaph.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB8F",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "kaph.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB91",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "kaph.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB90",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "oldkaph",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0643",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "oldkaph.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEDA",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "oldkaph.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEDC",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "oldkaph.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEDB",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "lamedh",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0644",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "lamedh.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEDE",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "lamedh.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEE0",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "lamedh.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEDF",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "mem",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0645",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "mem.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEE2",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "mem.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEE4",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "mem.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEE3",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "pe",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u067E",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "pe.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB57",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "pe.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB59",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "pe.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB58",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "sadhe",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0686",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "sadhe.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB7B",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "sadhe.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB7D",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "sadhe.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFB7C",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "samekh",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u062B",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "samekh.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE9A",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "samekh.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE9C",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "samekh.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE9B",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "taw",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u062A",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "taw.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE96",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "taw.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE98",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "taw.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFE97",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "belly",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u0633",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "belly.fina",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEB2",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "belly.medi",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEB4",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "belly.init",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "uFEB3",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "lig.x1",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ },
+ {
+  "glyph": "lig.x2",
+  "source_font": "MehrabanBookPahlavi-Rg",
+  "source_glyph": "u.4",
+  "source_path": "/home/hatch/workspace/Sasanian_Middle_Persian_Corpus/18_Raw_Pahlavi_Script/converter/font/MehrabanBookPahlavi-Rg.ttf"
+ }
+]
