@@ -69,7 +69,7 @@ h1 {{ font-size: 20px; margin: 14px 20px 4px; }}
 .sg {{ font-size: 40px; display: block; }}
 .sl {{ font-size: 11px; color: #666; display: block; }}
 </style></head><body>
-<h1>مینوی خرد، مقدمه، سطر ۰ — فونت اهورا پهلوی v0.3</h1>
+<h1>مینوی خرد، مقدمه، سطر ۰ — فونت اهورا پهلوی v0.4</h1>
 <p class="sub">بالا: مرجع پارسیگ (Ham-dibirih). پایین: رندر ما از املاهای هیبرید v5 (۲۴/۳۷ در مدل معکوس). شماره‌ها ۱ تا ۳۷.</p>
 {''.join(blocks)}
 <div class="show"><div class="lab">نشانه‌های پایه (ایزوله) + نشانه‌ها</div>{show_cells}</div>

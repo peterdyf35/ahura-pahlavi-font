@@ -10,17 +10,19 @@ and the glyphs belong to this project.
 
 ## وضعیت — Status
 
-**v0.3 (۵ دسامبر ۲۰۲۶):** شکل حروف درست شد — همهٔ خطوط ۱٫۴ برابر بزرگ‌تر
-شدند (Mehraban فقط ۴۲٪ em را پر می‌کرد و حروف ریز و نازک رندر می‌شدند)؛
-لیگاچرهای ۱۰ اتصال پرتکرار ساخته شدند (HarfBuzz تأیید کرد: dd و aw و dw و
-at و ta و st هر کدام یک گلیف می‌شوند). تست شکل‌دهی ۸/۸ و رندر خط صفر
-مینوی خرد: `tools/line0-ourfont.png`.
+**v0.4 (۵ دسامبر ۲۰۲۶):** اولین حرف از روی چاپ مدن ردگیری شد — دندان
+(d/g/y) حالا کاسهٔ U پهن و گرد چاپ است، نه قلاب نازک Mehraban (نسبت
+۱٫۳۰ در برابر ۰٫۷۸). ابزار ردگیری `tools/trace_print.py` ساخته شد
+(marching squares + Douglas-Peucker + منحنی‌های درجه ۲). تست شکل‌دهی
+۸/۸ هنوز درسته و رندر خط صفر: `tools/line0-ourfont.png`. فعلاً فقط دندان
+ردگیری شده — بقیهٔ حروف هنوز Mehraban‌اند.
 
-**v0.3 (5 Dec 2026):** shape fixed — all outlines scaled 1.4x (Mehraban
-filled only 42% of the em, so letters rendered small and thin); top-10
-bigram ligatures built (HarfBuzz verified: dd, aw, dw, at, ta, st each
-collapse to one glyph). Shaping test 8/8, line-0 render:
-`tools/line0-ourfont.png`.
+**v0.4 (5 Dec 2026):** first letter traced from the Madan print — the
+tooth (d/g/y) is now the print's wide round U-bowl, not Mehraban's thin
+hook (aspect 1.30 vs 0.78). Tracing tool `tools/trace_print.py` built
+(marching squares + Douglas-Peucker + quadratics). Shaping test 8/8,
+line-0 render: `tools/line0-ourfont.png`. Only the tooth is traced so
+far — the rest is still Mehraban.
 
 **یافتهٔ مهم:** برای متن راست‌به‌چپ با اسکریپت غیرعربی، HarfBuzz قانون‌های
 GSUB را به ترتیب بصری ارزیابی می‌کند — قانون‌های ما برای همین ترتیب نوشته

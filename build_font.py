@@ -147,6 +147,86 @@ def ligature_glyph(glyphs, metrics, a_init, b_fina):
     return pen.glyph(), adv_a + adv_b, lsb_b
 
 
+def glyph_from_segments(fsegs):
+    """Build a TTGlyph from traced quadratic segments
+    [(p0, ctrl, p1), ...] in font coords (y up). Closed contour."""
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    pen = TTGlyphPen(None)
+    p0 = fsegs[0][0]
+    pen.moveTo((round(p0[0]), round(p0[1])))
+    for _, ctrl, p1 in fsegs:
+        pen.qCurveTo((round(ctrl[0]), round(ctrl[1])),
+                     (round(p1[0]), round(p1[1])))
+    pen.closePath()
+    return pen.glyph()
+
+
+def rect_contour(pen, x0, y0, x1, y1):
+    pen.moveTo((round(x0), round(y0)))
+    pen.lineTo((round(x1), round(y0)))
+    pen.lineTo((round(x1), round(y1)))
+    pen.lineTo((round(x0), round(y1)))
+    pen.closePath()
+
+
+def traced_tooth_forms():
+    """The tooth (d/g/y) traced from the Madan 1911 print (Book VI, p.7,
+    first line, word 7 — a clean isolated U-bowl). Returns
+    {glyph_name: (glyph, advance, lsb)} for the 4 positional forms.
+    The bowl is a wide shallow U (aspect 1.30); Mehraban's tooth is a tall
+    narrow hook (aspect 0.78) — the print shape is genuinely different.
+    Connecting tails are thin rectangles at the baseline (y 0..70)."""
+    import json
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    data = json.load(open(os.path.join(os.path.dirname(__file__),
+                                       "tools", "traced_tooth.json")))
+    fsegs = data["fsegs"]
+    W = data["width"]          # 758
+    TAIL = 120                 # connecting-stroke length
+    SB = 30                    # side bearing for isolated/fina
+    TAIL_H = 70                # connecting-stroke thickness
+
+    def bowl_pen():
+        pen = TTGlyphPen(None)
+        p0 = fsegs[0][0]
+        pen.moveTo((round(p0[0]), round(p0[1])))
+        for _, ctrl, p1 in fsegs:
+            pen.qCurveTo((round(ctrl[0]), round(ctrl[1])),
+                         (round(p1[0]), round(p1[1])))
+        pen.closePath()
+        return pen
+
+    def shifted_bowl(dx):
+        """Bowl outline shifted right by dx (returns contour point list)."""
+        pen = TTGlyphPen(None)
+        p0 = fsegs[0][0]
+        pen.moveTo((round(p0[0] + dx), round(p0[1])))
+        for _, ctrl, p1 in fsegs:
+            pen.qCurveTo((round(ctrl[0] + dx), round(ctrl[1])),
+                         (round(p1[0] + dx), round(p1[1])))
+        pen.closePath()
+        return pen
+
+    out = {}
+    # isolated: bowl only
+    pen = bowl_pen()
+    out["tooth"] = (pen.glyph(), round(W + 2 * SB), SB)
+    # init: left tail (x 0..TAIL) + bowl at TAIL..TAIL+W
+    pen = shifted_bowl(TAIL)
+    rect_contour(pen, 0, 0, TAIL + 40, TAIL_H)
+    out["tooth.init"] = (pen.glyph(), round(TAIL + W + SB), 0)
+    # fina: bowl at SB..SB+W + right tail
+    pen = shifted_bowl(SB)
+    rect_contour(pen, SB + W - 40, 0, SB + W + TAIL, TAIL_H)
+    out["tooth.fina"] = (pen.glyph(), round(SB + W + TAIL), SB)
+    # medi: tails both sides
+    pen = shifted_bowl(TAIL)
+    rect_contour(pen, 0, 0, TAIL + 40, TAIL_H)
+    rect_contour(pen, TAIL + W - 40, 0, TAIL + W + TAIL, TAIL_H)
+    out["tooth.medi"] = (pen.glyph(), round(TAIL + W + TAIL), 0)
+    return out
+
+
 def tcheh_dot_glyph(mehr_path):
     """c with a dot below the bowl (the print has it; Mehraban's tcheh
     U+0686 does not). sadhe outline + a dot circle below its lowest point."""
@@ -261,6 +341,15 @@ def main():
     # advances + side bearings scale with the outlines
     metrics = {n: (round(a * SCALE), round(l * SCALE))
                for n, (a, l) in metrics.items()}
+    # v0.4: the tooth (d/g/y) is traced from the Madan 1911 print, replacing
+    # Mehraban's hook with the print's wide U-bowl. The traced forms are
+    # already in final (1.4x) coordinates — do NOT scale them again.
+    # (Kept in data/provenance.json as Mehraban-sourced; the override is
+    # recorded here and in FONT-DESIGN.md §9.)
+    for _name, (_g, _adv, _lsb) in traced_tooth_forms().items():
+        glyphs[_name] = _g
+        metrics[_name] = (_adv, _lsb)
+        print(f"traced tooth: {_name} (adv {_adv})")
     # tcheh.dot: sadhe + dot (only if Mehraban is available)
     mehr_path = os.environ.get(
         "MEHRABAN_PATH",
@@ -308,9 +397,9 @@ def main():
     fb.setupNameTable({
         "familyName": "Ahura Pahlavi",
         "styleName": "Regular",
-        "uniqueFontIdentifier": "AhuraPahlavi-Regular-0.3",
+        "uniqueFontIdentifier": "AhuraPahlavi-Regular-0.4",
         "fullName": "Ahura Pahlavi Regular",
-        "version": "Version 0.3",
+        "version": "Version 0.4",
         "psName": "AhuraPahlavi-Regular",
         "copyright": "Built from scratch for the Sasanian Middle Persian corpus project. v1 outlines: Mehraban Book Pahlavi (see data/provenance.json).",
     })
