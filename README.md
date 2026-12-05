@@ -10,16 +10,17 @@ and the glyphs belong to this project.
 
 ## وضعیت — Status
 
-**v0.2 (۵ دسامبر ۲۰۲۶):** همهٔ نشانه‌ها × فرم‌های موضعی وارد شد (۵۶ گلیف
-از Mehraban با provenance)؛ قانون‌های شکل‌دهی موضعی (calt) با feaLib؛
-tcheh نقطه‌دار، ī دو نقطه‌ای، belly با کدپوینت خودش. تست HarfBuzz روی ۸
-واژه — همهٔ فرم‌ها درست‌اند. رندر خط صفر مینوی خرد با فونت خودمان:
-`tools/line0-ourfont.png`.
+**v0.3 (۵ دسامبر ۲۰۲۶):** شکل حروف درست شد — همهٔ خطوط ۱٫۴ برابر بزرگ‌تر
+شدند (Mehraban فقط ۴۲٪ em را پر می‌کرد و حروف ریز و نازک رندر می‌شدند)؛
+لیگاچرهای ۱۰ اتصال پرتکرار ساخته شدند (HarfBuzz تأیید کرد: dd و aw و dw و
+at و ta و st هر کدام یک گلیف می‌شوند). تست شکل‌دهی ۸/۸ و رندر خط صفر
+مینوی خرد: `tools/line0-ourfont.png`.
 
-**v0.2 (5 Dec 2026):** all signs × positional forms imported (56 Mehraban
-glyphs, with provenance); contextual shaping (calt) via feaLib; dotted
-tcheh, two-dot ī, belly with its own codepoint. HarfBuzz test on 8 words —
-all forms correct. Line-0 render: `tools/line0-ourfont.png`.
+**v0.3 (5 Dec 2026):** shape fixed — all outlines scaled 1.4x (Mehraban
+filled only 42% of the em, so letters rendered small and thin); top-10
+bigram ligatures built (HarfBuzz verified: dd, aw, dw, at, ta, st each
+collapse to one glyph). Shaping test 8/8, line-0 render:
+`tools/line0-ourfont.png`.
 
 **یافتهٔ مهم:** برای متن راست‌به‌چپ با اسکریپت غیرعربی، HarfBuzz قانون‌های
 GSUB را به ترتیب بصری ارزیابی می‌کند — قانون‌های ما برای همین ترتیب نوشته

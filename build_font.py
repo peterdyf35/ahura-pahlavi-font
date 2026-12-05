@@ -44,6 +44,29 @@ def circle(pen, cx, cy, r):
     pen.closePath()
 
 
+SCALE = 1.4  # outlines are scaled up 1.4x: Mehraban's letters fill only ~42%
+# of the em (body height 416/1000) and render small and thin next to the
+# Pārsīg reference, whose Ham-dibirih glyphs are drawn ~1.5x oversize.
+# Scaling about the origin keeps the baseline fixed; advances scale too,
+# so words stay proportional and strokes get thicker in absolute pixels.
+
+
+def scale_glyph(glyph, s=SCALE):
+    """Scale a TTGlyph's outlines by s about the origin (baseline fixed).
+    Composites: only the component offsets scale (the referenced glyphs are
+    scaled separately when their turn comes)."""
+    from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
+    if glyph.isComposite():
+        for comp in glyph.components:
+            comp.x = round(comp.x * s)
+            comp.y = round(comp.y * s)
+    else:
+        glyph.coordinates = GlyphCoordinates(
+            [(round(x * s), round(y * s))
+             for (x, y) in glyph.coordinates])
+    return glyph
+
+
 def divider_glyph():
     """Three-dot triangle: two dots above, one below (the real sentence-end
     mark of Zoroastrian Book Pahlavi, verified by 6x zoom of Madan 1911).
@@ -63,6 +86,65 @@ def i_glyph():
     circle(pen, 500, 650, 110)
     circle(pen, 500, 250, 110)
     return base.glyph()
+
+
+# Top-10 real joins (adjacent sign pairs where the FIRST sign is dual-joining,
+# counted over the 4,415 v5-hybrid spellings; waw-first pairs are NOT joins —
+# waw is right-joining only, so it never connects to the following letter).
+# Logical order (A = first letter, rightmost in display).
+LIGATURE_PAIRS = [
+    ("tooth", "tooth"),
+    ("aleph", "waw"),
+    ("tooth", "waw"),
+    ("aleph", "tooth"),
+    ("tooth", "aleph"),
+    ("samekh", "taw"),
+    ("pe", "waw"),
+    ("mem", "tooth"),
+    ("tooth", "samekh"),
+    ("taw", "waw"),
+]
+
+
+class _GlyphSet:
+    """Minimal glyphSet over a dict of TTGlyph objects (for composing
+    ligatures from already-imported, already-scaled glyphs)."""
+    def __init__(self, glyphs):
+        self.glyphs = glyphs
+
+    def __contains__(self, name):
+        return name in self.glyphs
+
+    def __getitem__(self, name):
+        return _Glyph(self.glyphs[name], self)
+
+
+class _Glyph:
+    def __init__(self, glyph, glyphset):
+        self.glyph = glyph
+        self.glyphset = glyphset
+
+    def draw(self, pen):
+        self.glyph.draw(pen, self.glyphset)
+
+
+def ligature_glyph(glyphs, metrics, a_init, b_fina):
+    """Compose a 2-letter ligature from the INIT form of the first letter
+    and the FINA form of the second (both already scaled, from our glyphs).
+    In the glyph's coordinate space (x grows right), the second letter
+    sits on the LEFT and the first on the RIGHT (RTL): B.fina drawn at its
+    natural position, A.init shifted right by adv(B.fina). The two joining
+    tails meet at the boundary. Returns (glyph, advance, lsb)."""
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    from fontTools.pens.transformPen import TransformPen
+    gs = _GlyphSet(glyphs)
+    pen = TTGlyphPen(gs)
+    gs[b_fina].draw(pen)
+    adv_b, lsb_b = metrics[b_fina]
+    adv_a, _ = metrics[a_init]
+    tpen = TransformPen(pen, (1, 0, 0, 1, adv_b, 0))
+    gs[a_init].draw(tpen)
+    return pen.glyph(), adv_a + adv_b, lsb_b
 
 
 def tcheh_dot_glyph(mehr_path):
@@ -141,6 +223,16 @@ def build_fea(existing):
             lines.append(f"    sub {n}' @F by {n}.fina;")
     lines.append("  } FINAL;")
     lines.append("} calt;")
+    # liga: top-10 joins, written in VISUAL order (same trick as calt —
+    # the buffer is visual, so the second logical letter comes first).
+    # Applies after calt, matching the substituted .fina/.init forms.
+    lines.append("")
+    lines.append("feature liga {")
+    for a, b in LIGATURE_PAIRS:
+        lig = f"lig_{a}_{b}"
+        if f"{b}.fina" in existing and f"{a}.init" in existing and lig in existing:
+            lines.append(f"    sub {b}.fina {a}.init by {lig};")
+    lines.append("} liga;")
     return "\n".join(lines)
 
 
@@ -161,11 +253,14 @@ def main():
             glyph_order.append(name)
 
     glyphs = {n: empty_glyph() for n in glyph_order}
-    glyphs[".notdef"] = box_glyph(100, 0, 900, 700)
-    glyphs["divider"] = divider_glyph()
-    glyphs["i"] = i_glyph()
+    glyphs[".notdef"] = scale_glyph(box_glyph(100, 0, 900, 700))
+    glyphs["divider"] = scale_glyph(divider_glyph())
+    glyphs["i"] = scale_glyph(i_glyph())
     for n, g in imported.items():
-        glyphs[n] = g
+        glyphs[n] = scale_glyph(g)
+    # advances + side bearings scale with the outlines
+    metrics = {n: (round(a * SCALE), round(l * SCALE))
+               for n, (a, l) in metrics.items()}
     # tcheh.dot: sadhe + dot (only if Mehraban is available)
     mehr_path = os.environ.get(
         "MEHRABAN_PATH",
@@ -173,12 +268,25 @@ def main():
     )
     if os.path.exists(mehr_path):
         glyphs["tcheh.dot"], (x_mid, y_dot) = tcheh_dot_glyph(mehr_path)
-        print(f"tcheh.dot: dot at ({x_mid}, {y_dot})")
+        glyphs["tcheh.dot"] = scale_glyph(glyphs["tcheh.dot"])
+        print(f"tcheh.dot: dot at ({round(x_mid * SCALE)}, {round(y_dot * SCALE)}) (scaled)")
         metrics["tcheh.dot"] = metrics.get("sadhe", (800, 0))
-    metrics.setdefault("divider", (1000, 0))
-    metrics.setdefault("i", (1000, 0))
-    metrics.setdefault("section.end", (1000, 0))
-    metrics.setdefault("topic.end", (1000, 0))
+    # ligatures: compose from our (already scaled) .init/.fina glyphs
+    for a, b in LIGATURE_PAIRS:
+        a_init, b_fina = f"{a}.init", f"{b}.fina"
+        if a_init not in glyphs or b_fina not in glyphs:
+            print(f"liga: skip {a}+{b} (missing form)")
+            continue
+        lig_name = f"lig_{a}_{b}"
+        g, adv, lsb = ligature_glyph(glyphs, metrics, a_init, b_fina)
+        glyphs[lig_name] = g
+        glyph_order.append(lig_name)
+        metrics[lig_name] = (adv, lsb)
+        print(f"liga: {lig_name} (adv {adv})")
+    metrics.setdefault("divider", (1400, 0))
+    metrics.setdefault("i", (1400, 0))
+    metrics.setdefault("section.end", (1400, 0))
+    metrics.setdefault("topic.end", (1400, 0))
 
     fb = FontBuilder(UPM)
     fb.setupGlyphOrder(glyph_order)
@@ -194,14 +302,15 @@ def main():
     hmtx["space"] = (500, 0)
     hmtx["zwnj"] = (0, 0)
     fb.setupHorizontalMetrics(hmtx)
-    # Descent -550: the tcheh dot sits below the sadhe outline (down to -504).
-    fb.setupHorizontalHeader(ascent=850, descent=-550)
+    # Scaled metrics: tallest glyph lamedh.init 818*1.4 = 1145 < ascent;
+    # tcheh dot bottom -504*1.4 = -706 > descent.
+    fb.setupHorizontalHeader(ascent=1190, descent=-770)
     fb.setupNameTable({
         "familyName": "Ahura Pahlavi",
         "styleName": "Regular",
-        "uniqueFontIdentifier": "AhuraPahlavi-Regular-0.2",
+        "uniqueFontIdentifier": "AhuraPahlavi-Regular-0.3",
         "fullName": "Ahura Pahlavi Regular",
-        "version": "Version 0.2",
+        "version": "Version 0.3",
         "psName": "AhuraPahlavi-Regular",
         "copyright": "Built from scratch for the Sasanian Middle Persian corpus project. v1 outlines: Mehraban Book Pahlavi (see data/provenance.json).",
     })

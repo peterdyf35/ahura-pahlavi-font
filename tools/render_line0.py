@@ -59,7 +59,7 @@ h1 {{ font-size: 20px; margin: 14px 20px 4px; }}
 .sub {{ font-size: 13px; color: #666; margin: 0 20px 14px; }}
 .row {{ margin: 0 20px 18px; padding: 12px 14px; background: #fff; border: 1px solid #e5dcc8; border-radius: 8px; }}
 .lab {{ font-size: 12px; color: #888; margin: 2px 0 4px; }}
-.line {{ font-size: 36px; line-height: 1.5; }}
+.line {{ font-size: 30px; line-height: 1.5; }}
 .w {{ display: inline-block; text-align: center; margin: 0 6px; vertical-align: top; }}
 .n {{ display: block; font-size: 11px; color: #b00; }}
 .ham {{ font-family: 'Ham'; }}
@@ -69,7 +69,7 @@ h1 {{ font-size: 20px; margin: 14px 20px 4px; }}
 .sg {{ font-size: 40px; display: block; }}
 .sl {{ font-size: 11px; color: #666; display: block; }}
 </style></head><body>
-<h1>مینوی خرد، مقدمه، سطر ۰ — فونت اهورا پهلوی v0.2</h1>
+<h1>مینوی خرد، مقدمه، سطر ۰ — فونت اهورا پهلوی v0.3</h1>
 <p class="sub">بالا: مرجع پارسیگ (Ham-dibirih). پایین: رندر ما از املاهای هیبرید v5 (۲۴/۳۷ در مدل معکوس). شماره‌ها ۱ تا ۳۷.</p>
 {''.join(blocks)}
 <div class="show"><div class="lab">نشانه‌های پایه (ایزوله) + نشانه‌ها</div>{show_cells}</div>
@@ -79,7 +79,7 @@ h1 {{ font-size: 20px; margin: 14px 20px 4px; }}
         "/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
         "--headless", "--disable-gpu", "--no-sandbox",
         "--screenshot=" + f"{ROOT}/tools/line0-ourfont.png",
-        "--window-size=1400,1750",
+        "--window-size=1700,1900",
         "file://" + f"{ROOT}/tools/line0-ourfont.html",
     ], check=True)
     print("wrote tools/line0-ourfont.png")

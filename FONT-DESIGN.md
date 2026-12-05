@@ -92,7 +92,13 @@ is dual-joining and G joins backward. The context classes @B (joins
 backward) and @F (joins forward) are form-aware, so a neighbour already
 substituted by an earlier lookup still matches.
 
-- `liga`: ligatures for the most frequent joins (see §4) — not yet built.
+- `liga`: ligatures for the most frequent joins (see §4) — built in v0.3
+  for the top-10 real joins (init+fina forms only, so they fire in 2-letter
+  words and at word edges; middle pairs stay .medi and do not ligate yet).
+  Composed from the .init/.fina outlines (B.fina at natural position,
+  A.init shifted right by adv(B.fina)); rules written in visual order,
+  after calt — verified with HarfBuzz (dd, aw, dw, at, ta, st all collapse
+  to one glyph; ud → tooth + lig_aleph_waw).
 - `rlig`: required ligatures — not yet built.
 - ZWNJ (U+200C): mapped to an EMPTY glyph (advance 0, no outline) — the
   phantom-stroke bug of Ham-dibirih must not exist in our font. ZWNJ breaks
@@ -164,12 +170,13 @@ fonts, then from the print.
 
 1. ✅ Inventory + frequencies + design (this file) + skeleton font that loads
 2. ✅ Glyph set v1: all signs × forms, outlines sourced + normalised, metrics set
-   (56 Mehraban glyphs, 64 glyphs total in the font)
-3. ✅ GSUB: positional features via calt (feaLib) — ligatures still open
+   (56 Mehraban glyphs, 74 glyphs total in v0.3 incl. 10 ligatures)
+3. ✅ GSUB: positional features via calt (feaLib) + top-10 ligatures (v0.3)
 4. ✅ Marks: divider (done), dotted tcheh (done), ī (done), section/topic-end
    marks (placeholders with codepoints, shapes TBD)
 5. ✅ Test: render Mēnōg ī Xrad line 0 with our font, compare vs reference
-   (`tools/line0-ourfont.png` — words join correctly; HarfBuzz test 8/8)
+   (`tools/line0-ourfont.png` — words join correctly; HarfBuzz test 8/8;
+   v0.3: outlines scaled 1.4x + ligatures, card re-rendered)
 6. v2: print-traced outlines (needs labeling decision)
 
 ## 8. Time estimate
@@ -179,7 +186,30 @@ hours spread over sessions (VM replacements kill long runs; work in small
 committable steps). v2 print tracing: separate time-box, after the labeling
 decision.
 
-## 9. Files
+## 9. Shape work — v0.3 (5 Dec 2026, after the user's "the shape isn't right")
+
+Diagnosis (measured, not guessed): Mehraban's outlines fill only ~42% of
+the em (body height 416/1000), so at the same font-size our letters render
+small and thin next to the Pārsīg reference — whose Ham-dibirih glyphs are
+drawn ~1.5x oversize (reh spans 2376/2048 units). The medial forms are NOT
+collapsed in height (tooth.medi is 416 high, same as isolated) — the
+"weak when joined" look is the run of narrow medial hooks, not a height
+problem.
+
+Fixes in v0.3:
+1. **Global scale 1.4x** on every outline + advance (about the origin, so
+   the baseline stays fixed); ascent 1190, descent −770. Strokes get
+   thicker in absolute pixels at the same font-size.
+2. **Top-10 bigram ligatures** (from the 4,415 v5-hybrid spellings; only
+   pairs where the first sign is dual-joining count — waw-first pairs are
+   NOT joins since waw is right-joining only). Verified with HarfBuzz.
+
+Still open: ligatures for middle pairs (.medi/.medi — they don't fire yet);
+the real letterforms (v2 print tracing from Madan 1911) — the only fix for
+the Mehraban-vs-print shape difference (print tooth is a U bowl, Mehraban's
+is a hook); section.end/topic.end glyph shapes (still empty placeholders).
+
+## 10. Files
 
 - `FONT-DESIGN.md` — this file
 - `frequencies.json` — unigram/bigram counts from 36,835 Pārsīg words
