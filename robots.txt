@@ -1,0 +1,34 @@
+# robots.txt — Ahura Pahlavi font
+# Allow all search engines and AI agents/crawlers to index this repository.
+# (On github.com this file is advisory: GitHub serves its own robots.txt.
+#  It takes effect when the repo is published as a website or mirrored.)
+User-agent: *
+Allow: /
+
+# AI research agents and LLM crawlers (explicitly allowed)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /

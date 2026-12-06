@@ -1,0 +1,23 @@
+# Ahura Pahlavi — Book Pahlavi Font
+
+> A Book Pahlavi font built from scratch, from the data we already have — not a patch of an existing font. Uses the proposed Pandey block U+10BB0–U+10BDF (unassigned in Unicode), so it never collides with the Arabic-codepoint encodings of Mehraban and Ham-dibirih. v0.4: first letter (tooth d/g/y) traced from the Madan 1911 print; positional forms + top-10 bigram ligatures via feaLib; HarfBuzz shaping tests 8/8. License: MIT.
+
+## Key documents
+
+- [README.md](README.md): status (v0.4), why from scratch, data, build, roadmap
+- [FONT-DESIGN.md](FONT-DESIGN.md): full design doc — sign inventory, encoding, GSUB rules, ligature priority, shape sources, milestones
+- [data/signs.json](data/signs.json): 16 distinct signs + provisional codepoints + multi-letter signs
+- [frequencies.json](frequencies.json): unigram/bigram frequencies from 36,835 Pārsīg words
+- [build_font.py](build_font.py): the font builder (FontBuilder + fontTools; regenerates the TTF)
+- [tools/trace_print.py](tools/trace_print.py): print-tracing tool (marching squares + Douglas-Peucker + quadratics)
+- [tools/render_line0.py](tools/render_line0.py): line-0 render of Mēnōg ī Xrad in our own font
+
+## Related projects
+
+- [Sasanian Middle Persian Corpus](https://github.com/peterdyf35/sasanian-middle-persian-corpus): the data and converter this font is built from
+- [Pahlavi Reverse Decoder](https://github.com/peterdyf35/pahlavi-reverse-decoder): seq2seq spelling → Ham-dibirih codepoints
+
+## Optional
+
+- [AhuraPahlavi-Regular.ttf](AhuraPahlavi-Regular.ttf): the built font (regenerated, never hand-edited)
+- [divider-proof.svg](divider-proof.svg): first hand-drawn glyph (three-dot triangle divider)

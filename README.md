@@ -1,4 +1,8 @@
-# فونت اهورا پهلوی — Ahura Pahlavi
+# فونت اهورا پهلوی — Ahura Pahlavi | Book Pahlavi Font
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Status: v0.4](https://img.shields.io/badge/Status-v0.4-green.svg)](#)
+[![Script: Book Pahlavi](https://img.shields.io/badge/Script-Book_Pahlavi-blue.svg)](#)
 
 فونت خط پهلوی کتابی (Book Pahlavi) که از صفر ساخته می‌شود — با داده‌هایی که
 داریم، نه با وصله‌زدن به فونت‌های موجود. فایل فونت، کدپوینت‌ها، قانون‌های
@@ -7,6 +11,19 @@
 A Book Pahlavi font built from scratch, from the data we already have — not a
 patch of an existing font. The font file, the codepoints, the shaping rules
 and the glyphs belong to this project.
+
+> **Keywords:** Book Pahlavi font, Pahlavi font, Middle Persian font, Parsig font, Pārsīg font, Sasanian script, فونت پهلوی, فونت فارسی میانه, خط پهلوی کتابی, Ahura Pahlavi, Pandey block, U+10BB0, Pahlavi Unicode.
+
+## فهرست — Contents
+
+- [وضعیت — Status](#وضعیت--status)
+- [چرا از صفر؟ — Why from scratch?](#چرا-از-صفر--why-from-scratch)
+- [داده‌ها — Data](#دادهها--data)
+- [ساخت — Build](#ساخت--build)
+- [فایل‌ها — Files](#فایلها--files)
+- [نقشهٔ راه — Roadmap](#نقشهٔ-راه--roadmap)
+- [پروژه‌های مرتبط — Related projects](#پروژههای-مرتبط--related-projects)
+- [مجوّز — License](#مجوّز--license)
 
 ## وضعیت — Status
 
@@ -70,6 +87,8 @@ python3 build_font.py   # -> AhuraPahlavi-Regular.ttf (regenerated, never hand-e
 | `data/signs.json` | موجودی نشانه‌ها + کدپوینت‌ها |
 | `frequencies.json` | بسامدهای پارسیگ |
 | `divider-proof.svg` / `.png` | اثبات تصویری اولین گلیف دست‌ساز |
+| `tools/trace_print.py` | ردگیری حروف از چاپ مدن ۱۹۱۱ |
+| `tools/render_line0.py` | رندر خط صفر مینوی خرد با فونت خودمان |
 
 ## نقشهٔ راه — Roadmap
 
@@ -82,6 +101,11 @@ python3 build_font.py   # -> AhuraPahlavi-Regular.ttf (regenerated, never hand-e
 6. v2: خطوط ردگیری‌شده از چاپ مدن ۱۹۱۱ (نیازمند برچسب‌گذاری)
 
 تخمین نسخهٔ اول کامل: حدود ۶ تا ۱۰ ساعت، در چند جلسه.
+
+## پروژه‌های مرتبط — Related projects
+
+- **Sasanian Middle Persian Corpus** — پیکرهٔ دیجیتال فارسی میانهٔ ساسانی (داده و مبدل این فونت از آن می‌آید): https://github.com/peterdyf35/sasanian-middle-persian-corpus
+- **Pahlavi Reverse Decoder** — مدل seq2seq از املا به کدپوینت‌های Ham-dibirih: https://github.com/peterdyf35/pahlavi-reverse-decoder
 
 ## مجوّز — License
 
